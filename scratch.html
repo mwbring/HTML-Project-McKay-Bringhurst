@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolmath Games | From-Scratch Page</title>
+    <!-- Link to custom from-scratch stylesheet (no Bootstrap) -->
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body id="top">
+
+    <!-- DIV 1: Navigation Bar (links back to professional site + on-page anchors) -->
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link pro-link">&larr; Back to Professional Site</a>
+        <a href="game.html" class="nav-link pro-link"> Want to play a game?</a>
+        <!-- Graduate students: uncomment the line below and point to your extra page -->
+        <!-- <a href="extra.html" class="nav-link">Extra Page</a> -->
+        <div class="anchor-links">
+            <a href="#top-games" class="nav-link">Top Games</a>
+            <a href="#video-section" class="nav-link">Video</a>
+            <a href="#tableau-section" class="nav-link">Gaming Data</a>
+        </div>
+    </div>
+
+    <!-- DIV 2: Hero Header Block -->
+    <div class="hero-box">
+        <h1>The Legacy of Coolmath Games</h1>
+        <p class="subtitle">How a 1997 "educational" website became the undefeated champion of school computer labs.</p>
+
+    </div>
+
+    <!-- DIV 3: Main Content Container -->
+    <div class="content-wrapper">
+
+        <!-- Intro & Image Block -->
+        <div class="card">
+            <h2>Why Everyone Played It</h2>
+            <p>
+                Founded in 1997, Coolmath Games earned legendary status by slipping past school web filters under the 
+                banner of "logic and thinking games." Even after Adobe Flash shut down in 2021, the site converted 
+                hundreds of its classics to HTML5 so players could keep running, drifting, and baking pizzas between classes.
+            </p>
+            <!-- Replace 'coolmath.jpg' with any non-Bootstrap image saved in your folder -->
+            <img src="css/CoolMathGames Logo.jpeg" alt="Coolmath Games classic browser games collage" class="feature-img">
+            <p class="caption">Classic browser games that defined generations of computer lab free time.</p>
+        </div>
+
+        <!-- Nested List Block (Unordered Lists embedded inside an Ordered List) -->
+        <div class="card" id="top-games">
+            <h2>Hall of Fame: Top 3 Coolmath Games</h2>
+            <ol class="ranked-list">
+                <li>
+                    <strong>Run 3</strong>
+                    <ul class="sub-list">
+                        <li>Genre: Endless space-tunnel platformer</li>
+                        <li>Best Mechanic: Rotating the entire tunnel by jumping onto the walls</li>
+                        <li>Pro Tip: Unlock the Skater early for tighter control on crumbling tiles</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Fireboy and Watergirl: The Forest Temple</strong>
+                    <ul class="sub-list">
+                        <li>Genre: Two-player cooperative puzzle platformer</li>
+                        <li>Best Mechanic: Sharing one keyboard (WASD + Arrow Keys) with a friend</li>
+                        <li>Pro Tip: Never let either character touch the green goo</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Moto X3M</strong>
+                    <ul class="sub-list">
+                        <li>Genre: Side-scrolling dirt bike stunt racer</li>
+                        <li>Best Mechanic: Pulling off frontflips and backflips to shave time off your clock</li>
+                        <li>Pro Tip: Land flat on ramps to keep your momentum for 3-star runs</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Embedded YouTube Video Block -->
+        <div class="card" id="video-section">
+            <h2>Ranking Coolmath Games</h2>
+            <p>Watch a deep dive ranking some of the most iconic games on the site (note: YouTube embeds require a live web host or local server to play):</p>
+            <div class="video-container">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/LQxA4ZYGmyY" 
+                    title="YouTube video player - Ranking Coolmath Games" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Live Interactive Tableau Visualization Block -->
+        <div class="card" id="tableau-section">
+            <h2>Interactive Data: Global Video Game Sales</h2>
+            <p>Click on any publisher, genre, or year in the live Tableau dashboard below to explore how the broader video game industry evolved alongside browser gaming:</p>
+            
+            <div class="tableau-container">
+                <div class='tableauPlaceholder' id='vizVideoGames' style='position: relative'>
+                    <noscript>
+                        <a href='#'>
+                            <img alt='Video Game Publishers' src='https://public.tableau.com/static/images/Vi/VideoGameSales-Dashboard/VideoGamePublishers/1_rss.png' style='border: none' />
+                        </a>
+                    </noscript>
+                    <object class='tableauViz' style='display:none;'>
+                        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                        <param name='embed_code_version' value='3' />
+                        <param name='site_root' value='' />
+                        <param name='name' value='VideoGameSales-Dashboard/VideoGamePublishers' />
+                        <param name='tabs' value='no' />
+                        <param name='toolbar' value='yes' />
+                        <param name='static_image' value='https://public.tableau.com/static/images/Vi/VideoGameSales-Dashboard/VideoGamePublishers/1.png' />
+                        <param name='animate_transition' value='yes' />
+                        <param name='display_static_image' value='yes' />
+                        <param name='display_spinner' value='yes' />
+                        <param name='display_overlay' value='yes' />
+                        <param name='display_count' value='yes' />
+                        <param name='language' value='en-US' />
+                    </object>
+                </div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('vizVideoGames');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width = '100%';
+                    vizElement.style.height = '650px';
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DIV 4: Footer with On-Page Anchor back to Top -->
+    <div class="footer-box">
+        <p>Built from scratch with HTML &amp; CSS &bull; <a href="#top" class="back-top-link">Back to Top &uarr;</a></p>
+    </div>
+
+</body>
+</html>

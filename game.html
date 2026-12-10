@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cup Shuffle Blitz | AI Web App</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 48px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.92rem;
+        }
+
+        .top-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .game-shell {
+            width: 100%;
+            max-width: 760px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .speed-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .speed-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .speed-btn {
+            background: #334155;
+            color: var(--text-main);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .speed-btn.active {
+            background: var(--accent);
+            color: #082f49;
+        }
+
+        .stats-group {
+            display: flex;
+            gap: 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .stats-group span strong {
+            color: var(--gold);
+        }
+
+        .status-banner {
+            text-align: center;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .status-banner.win {
+            color: var(--success);
+        }
+
+        .status-banner.lose {
+            color: var(--danger);
+        }
+
+        /* Stage for 3 animated cups */
+        .stage {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border-bottom: 6px solid #475569;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .cup-slot {
+            position: absolute;
+            top: 52px;
+            width: 130px;
+            height: 150px;
+            transform: translateX(var(--slot-x, 0px));
+            transition: transform var(--swap-duration, 220ms) cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .cup-slot.disabled {
+            cursor: default;
+        }
+
+        .ball {
+            position: absolute;
+            bottom: 48px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fef08a, var(--gold) 65%, #b45309 100%);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.65);
+            z-index: 1;
+            opacity: 1;
+            transition: opacity 0.12s ease;
+        }
+
+        .ball.hidden-under-cup {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cup {
+            position: relative;
+            z-index: 3;
+            width: 104px;
+            height: 124px;
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 75%, #1d4ed8 100%);
+            clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+            border-radius: 6px 6px 10px 10px;
+            box-shadow: inset -10px 0 18px rgba(0, 0, 0, 0.25), 0 10px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, filter 0.15s ease;
+        }
+
+        .cup::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .cup-slot:not(.disabled):hover .cup {
+            transform: translateY(-8px);
+            filter: brightness(1.12);
+        }
+
+        .cup-slot.lifted .cup {
+            transform: translateY(-58px);
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .primary-btn {
+            background: var(--accent);
+            color: #082f49;
+            border: none;
+            padding: 13px 26px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 560px) {
+            .cup-slot {
+                width: 96px;
+            }
+            .cup {
+                width: 78px;
+                height: 102px;
+            }
+            .controls-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="scratch.html">&larr; Back to CoolMathGames Page</a>
+        <a href="index.html">Professional Site</a>
+    </nav>
+
+    <main class="game-shell">
+        <header>
+            <h1>Cup Shuffle Blitz</h1>
+            <p class="subtitle">Track the golden ball as the cups swap at high speed—then pick the right cup!</p>
+        </header>
+
+        <section class="controls-bar" aria-label="Game controls and stats">
+            <div class="speed-group">
+                <span class="speed-label">Speed:</span>
+                <button type="button" class="speed-btn" data-mode="warm">Warm-Up</button>
+                <button type="button" class="speed-btn active" data-mode="fast">Arcade Fast</button>
+                <button type="button" class="speed-btn" data-mode="blitz">Lab Blitz</button>
+            </div>
+            <div class="stats-group">
+                <span>Score: <strong id="scoreVal">0</strong></span>
+                <span>Streak: <strong id="streakVal">0</strong></span>
+                <span>Best: <strong id="bestVal">0</strong></span>
+            </div>
+        </section>
+
+        <div id="statusBanner" class="status-banner" role="status">
+            Click "Start Round" to watch where the ball hides!
+        </div>
+
+        <section class="stage" id="stage" aria-label="Three cups game stage">
+            <div class="ball hidden-under-cup" id="ball" style="display: none;"></div>
+
+            <div class="cup-slot disabled" data-cup-id="0" id="cupSlot0" aria-label="Left cup">
+                <div class="cup"></div>
+            </div>
+
+            <div class="cup-slot disabled" data-cup-id="1" id="cupSlot1" aria-label="Middle cup">
+                <div class="cup"></div>
+            </div>
+
+            <div class="cup-slot disabled" data-cup-id="2" id="cupSlot2" aria-label="Right cup">
+                <div class="cup"></div>
+            </div>
+        </section>
+
+        <div class="action-row">
+            <button type="button" class="primary-btn" id="startBtn">Start Round</button>
+        </div>
+    </main>
+
+    <script>
+        const MODES = {
+            warm:  { swaps: 8,  interval: 270, duration: 240, peekTime: 850 },
+            fast:  { swaps: 14, interval: 165, duration: 150, peekTime: 700 },
+            blitz: { swaps: 20, interval: 110, duration: 100, peekTime: 600 }
+        };
+
+        const stage = document.getElementById("stage");
+        const ball = document.getElementById("ball");
+        const startBtn = document.getElementById("startBtn");
+        const statusBanner = document.getElementById("statusBanner");
+        const scoreVal = document.getElementById("scoreVal");
+        const streakVal = document.getElementById("streakVal");
+        const bestVal = document.getElementById("bestVal");
+        const speedBtns = Array.from(document.querySelectorAll(".speed-btn"));
+        const cupSlots = [
+            document.getElementById("cupSlot0"),
+            document.getElementById("cupSlot1"),
+            document.getElementById("cupSlot2")
+        ];
+
+        // positions[visualSlotIndex] = cupElement
+        let positions = [...cupSlots];
+        let ballCupId = 1;
+        let currentMode = "fast";
+        let phase = "idle"; // "idle" | "shuffling" | "guessing" | "revealed"
+        let score = 0;
+        let streak = 0;
+        let best = Number(localStorage.getItem("cupBlitzBest") || 0);
+        bestVal.textContent = best;
+
+        function getSlotXCoords() {
+            const stageWidth = stage.clientWidth;
+            const cupWidth = cupSlots[0].offsetWidth || 130;
+            const usableWidth = stageWidth - cupWidth;
+            return [
+                Math.max(12, usableWidth * 0.1),
+                Math.max(12, usableWidth * 0.5),
+                Math.max(12, usableWidth * 0.9)
+            ];
+        }
+
+        function applySwapDuration(ms) {
+            cupSlots.forEach(slot => {
+                slot.style.setProperty("--swap-duration", `${ms}ms`);
+            });
+        }
+
+        function syncBallVisibility() {
+            const ballCupLifted = cupSlots[ballCupId].classList.contains("lifted");
+            const shouldShowBall = ball.style.display !== "none" && ballCupLifted;
+            ball.classList.toggle("hidden-under-cup", !shouldShowBall);
+        }
+
+        function renderPositions() {
+            const xs = getSlotXCoords();
+            positions.forEach((slot, slotIdx) => {
+                slot.style.setProperty("--slot-x", `${xs[slotIdx]}px`);
+            });
+            syncBallToBallCup();
+            syncBallVisibility();
+        }
+
+        function syncBallToBallCup() {
+            const targetCup = cupSlots[ballCupId];
+            const slotIdx = positions.indexOf(targetCup);
+            const xs = getSlotXCoords();
+            const cupWidth = targetCup.offsetWidth || 130;
+            const ballWidth = ball.offsetWidth || 34;
+            const ballX = xs[slotIdx] + (cupWidth - ballWidth) / 2;
+            ball.style.left = `${ballX}px`;
+        }
+
+        function setCupsInteractive(enabled) {
+            cupSlots.forEach(slot => {
+                slot.classList.toggle("disabled", !enabled);
+            });
+        }
+
+        function liftAllCups(lifted) {
+            cupSlots.forEach(slot => slot.classList.toggle("lifted", lifted));
+            syncBallVisibility();
+        }
+
+        function liftSingleCup(cupId, lifted) {
+            cupSlots[cupId].classList.toggle("lifted", lifted);
+            syncBallVisibility();
+        }
+
+        function setStatus(text, stateClass = "") {
+            statusBanner.textContent = text;
+            statusBanner.className = `status-banner ${stateClass}`.trim();
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function startRound() {
+            if (phase === "shuffling") return;
+
+            phase = "shuffling";
+            startBtn.disabled = true;
+            setCupsInteractive(false);
+            liftAllCups(false);
+            ball.style.display = "none";
+            syncBallVisibility();
+
+            const cfg = MODES[currentMode];
+            applySwapDuration(cfg.duration);
+
+            ballCupId = Math.floor(Math.random() * 3);
+            ball.style.display = "block";
+            renderPositions();
+
+            setStatus("Watch closely! Lifting cup...");
+            await sleep(220);
+            liftSingleCup(ballCupId, true);
+            setStatus("Keep your eye on that cup!");
+            await sleep(cfg.peekTime);
+
+            liftSingleCup(ballCupId, false);
+            await sleep(280);
+
+            setStatus("Shuffling fast...");
+            let lastPair = "";
+
+            for (let i = 0; i < cfg.swaps; i++) {
+                let a = Math.floor(Math.random() * 3);
+                let b = (a + 1 + Math.floor(Math.random() * 2)) % 3;
+                const pairKey = [a, b].sort().join("-");
+
+                if (pairKey === lastPair && cfg.swaps > 2) {
+                    b = (b + 1) % 3;
+                    if (b === a) b = (b + 1) % 3;
+                }
+                lastPair = [a, b].sort().join("-");
+
+                const temp = positions[a];
+                positions[a] = positions[b];
+                positions[b] = temp;
+
+                renderPositions();
+                await sleep(cfg.interval);
+            }
+
+            phase = "guessing";
+            setCupsInteractive(true);
+            setStatus("Now click the cup hiding the golden ball!");
+        }
+
+        function handleGuess(cupId) {
+            if (phase !== "guessing") return;
+
+            phase = "revealed";
+            setCupsInteractive(false);
+            liftSingleCup(cupId, true);
+            liftSingleCup(ballCupId, true);
+
+            if (cupId === ballCupId) {
+                streak += 1;
+                const multiplier = currentMode === "blitz" ? 30 : currentMode === "fast" ? 20 : 10;
+                score += multiplier + (streak - 1) * 5;
+                if (score > best) {
+                    best = score;
+                    localStorage.setItem("cupBlitzBest", String(best));
+                }
+                setStatus(`Spot on! You found the ball (+${multiplier + (streak - 1) * 5} pts).`, "win");
+            } else {
+                streak = 0;
+                setStatus("Missed! Here is where the ball was hiding.", "lose");
+            }
+
+            scoreVal.textContent = score;
+            streakVal.textContent = streak;
+            bestVal.textContent = best;
+            startBtn.textContent = "Play Again";
+            startBtn.disabled = false;
+        }
+
+        speedBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (phase === "shuffling") return;
+                speedBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentMode = btn.dataset.mode;
+            });
+        });
+
+        cupSlots.forEach(slot => {
+            slot.addEventListener("click", () => {
+                handleGuess(Number(slot.dataset.cupId));
+            });
+        });
+
+        startBtn.addEventListener("click", startRound);
+        window.addEventListener("resize", renderPositions);
+
+        renderPositions();
+    </script>
+</body>
+</html>
