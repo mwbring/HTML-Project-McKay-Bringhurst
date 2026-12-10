@@ -12,7 +12,7 @@
     <!-- DIV 1: Navigation Bar (links back to professional site + on-page anchors) -->
     <div class="nav-bar">
         <a href="index.html" class="nav-link pro-link">&larr; Back to Professional Site</a>
-        <a href="game.html" class="nav-link pro-link"> Want to play a game?</a>
+        <a href="game.html" class="nav-link pro-link">Want to play a game?</a>
         <!-- Graduate students: uncomment the line below and point to your extra page -->
         <!-- <a href="extra.html" class="nav-link">Extra Page</a> -->
         <div class="anchor-links">
@@ -34,9 +34,9 @@
         <!-- Intro Section with Local Image -->
         <div class="card">
             <img src="CoolMathGames Logo.jpeg" alt="CoolMathGames Retro Logo" class="featured-img">
-            <h2>What Made CoolMathGames Iconic?</h2>
+            <h2>What Made CoolmathGames Iconic?</h2>
             <p>Before mobile app stores dominated our free time, CoolMathGames was the go-to destination for students looking to pass time in school computer labs. Launched in 1997, the site disguised hundreds of logic, puzzle, and strategy games behind an educational-sounding name that often slipped past school web filters.</p>
-            <p>Unlike typical gaming sites, its simple Flash and HTML5 titles focused on physics, timing, and problem-solving—turning quick study breaks into unforgettable gaming memories.</p>
+            <p>Unlike typical gaming sites, its simple Flash and HTML5 titles focused on physics, timing, and problem-solving-turning quick study breaks into unforgettable gaming memories.</p>
         </div>
 
         <!-- Ordered List with Nested Unordered List -->
@@ -89,61 +89,37 @@
             <h2>A Look Back at Coolmath Games Nostalgia</h2>
             <p>Watch this quick retrospective on how Coolmath Games became a cultural phenomenon for an entire generation of students:</p>
             <div class="video-wrapper">
-                <iframe 
-                    src="https://www.youtube.com/embed/LQXA4ZYGmyY" 
-                    title="Coolmath Games Retrospective" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                <iframe
+                    src="https://www.youtube.com/embed/LQxA4ZYGmyY"
+                    title="Coolmath Games Retrospective"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen>
                 </iframe>
             </div>
+            <p class="caption">Video credit: Coolmath Games retrospective on YouTube.</p>
         </div>
 
-        <!-- Live Interactive Tableau Visualization Block -->
+        <!-- Embedded Interactive Tableau Visualization -->
         <div class="card" id="tableau-section">
-            <h2>Interactive Data: Global Video Game Sales</h2>
-            <p>Click on any publisher, genre, or year in the live Tableau dashboard below to explore how the broader video game industry evolved alongside browser gaming:</p>
-            
-            <div class="tableau-container">
-                <div class='tableauPlaceholder' id='vizVideoGames' style='position: relative'>
-                    <noscript>
-                        <a href='#'>
-                            <img alt='Video Game Publishers' src='https://public.tableau.com/static/images/Vi/VideoGameSales-Dashboard/VideoGamePublishers/1_rss.png' style='border: none' />
-                        </a>
-                    </noscript>
-                    <object class='tableauViz' style='display:none;'>
-                        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-                        <param name='embed_code_version' value='3' />
-                        <param name='site_root' value='' />
-                        <param name='name' value='VideoGameSales-Dashboard/VideoGamePublishers' />
-                        <param name='tabs' value='no' />
-                        <param name='toolbar' value='yes' />
-                        <param name='static_image' value='https://public.tableau.com/static/images/Vi/VideoGameSales-Dashboard/VideoGamePublishers/1.png' />
-                        <param name='animate_transition' value='yes' />
-                        <param name='display_static_image' value='yes' />
-                        <param name='display_spinner' value='yes' />
-                        <param name='display_overlay' value='yes' />
-                        <param name='display_count' value='yes' />
-                        <param name='language' value='en-US' />
-                    </object>
-                </div>
-                <script type='text/javascript'>
-                    var divElement = document.getElementById('vizVideoGames');
-                    var vizElement = divElement.getElementsByTagName('object')[0];
-                    vizElement.style.width = '100%';
-                    vizElement.style.height = '650px';
-                    var scriptElement = document.createElement('script');
-                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
-                </script>
+            <h2>Interactive Gaming Analytics (Tableau)</h2>
+            <p>Explore interactive data on video game sales, genres, and platforms over the decades:</p>
+            <div class="tableau-wrapper">
+                <div class='tableauPlaceholder' id='viz1775863195499' style='position: relative'><noscript><a href='#'><img alt='Video Games Sales Dashboard ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Vi&#47;VideoGamesSales_17392399136700&#47;VideoGamesSalesDashboard&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='VideoGamesSales_17392399136700&#47;VideoGamesSalesDashboard' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Vi&#47;VideoGamesSales_17392399136700&#47;VideoGamesSalesDashboard&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1775863195499');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='1477px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
             </div>
+        </div>
+
+        <!-- Anchor Back to Top -->
+        <div class="back-to-top">
+            <a href="#top" class="btn-top">&uarr; Back to Top</a>
         </div>
 
     </div>
 
-    <!-- DIV 4: Footer with On-Page Anchor back to Top -->
-    <div class="footer-box">
-        <p>Built from scratch with HTML &amp; CSS &bull; <a href="#top" class="back-top-link">Back to Top &uarr;</a></p>
+    <!-- Footer -->
+    <div class="footer">
+        <p>Created from scratch by McKay Bringhurst | IS 201 Web Development Project</p>
     </div>
 
 </body>
